@@ -1,19 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>MLB Insurance Full Smart Submission</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeStyle Renovation Investor Loan Calculator</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 20px; }
-    h2 { color: #0074c4; }
-    .section { margin-bottom: 30px; }
-    .hidden { display: none; }
-    label { display: block; margin: 10px 0 5px; }
-    input, select, textarea { width: 100%; padding: 8px; margin-bottom: 10px; }
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #1f2933;
+    }
+
+    header {
+      background: #003b8e;
+      color: #ffffff;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1rem;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    main {
+      max-width: 960px;
+      margin: -40px auto 60px;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 45px -30px rgba(0, 36, 77, 0.35);
+      padding: 28px;
+    }
+
+    .inputs {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #102a43;
+    }
+
+    label span {
+      font-weight: 400;
+      color: #627d98;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    input[type="number"] {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border: 1px solid #cbd2d9;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #2680c2;
+      box-shadow: 0 0 0 3px rgba(38, 128, 194, 0.2);
+    }
+
+    .results {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .result-card {
+      border: 1px solid #d9e2ec;
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(145deg, #ffffff, #f8fbff);
+    }
+
+    .result-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #334e68;
+    }
+
+    .result-card p {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0b7285;
+    }
+
+    .result-card small {
+      display: block;
+      margin-top: 6px;
+      color: #829ab1;
+      font-size: 0.85rem;
+    }
+
+    .info {
+      margin-top: 32px;
+      font-size: 0.95rem;
+      color: #334e68;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: #003b8e;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 28px 16px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
   </style>
 </head>
 <body>
-<h1>MLB Insurance Full Smart Submission Form</h1>
-<!-- form content and script preserved -->
+  <header>
+    <h1>HomeStyle Renovation — Investor Payment Calculator</h1>
+    <p>Estimate maximum financing, equity requirements, and principal &amp; interest payments for a 1-unit investment property using the Fannie Mae HomeStyle Renovation program (85% LTV cap).</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">Loan Scenario Inputs</h2>
+      <div class="inputs">
+        <label>
+          Purchase Price ($)
+          <input type="number" id="purchase-price" min="0" step="1000" value="350000" />
+          <span>Contract price of the property before renovations.</span>
+        </label>
+        <label>
+          Renovation Budget ($)
+          <input type="number" id="renovation-budget" min="0" step="1000" value="100000" />
+          <span>Eligible renovation costs to be financed into the loan.</span>
+        </label>
+        <label>
+          As-Completed Value ($)
+          <input type="number" id="as-completed-value" min="0" step="1000" value="525000" />
+          <span>Appraised value after improvements. Used to size the loan if lower than cost.</span>
+        </label>
+        <label>
+          Interest Rate (% APR)
+          <input type="number" id="interest-rate" min="0" step="0.125" value="6.75" />
+          <span>Fixed annual rate used for the principal &amp; interest payment estimate.</span>
+        </label>
+        <label>
+          Amortization Term (years)
+          <input type="number" id="loan-term" min="1" step="1" value="30" />
+          <span>Common fixed-rate options: 15 or 30 years.</span>
+        </label>
+      </div>
+
+      <div class="results" aria-live="polite">
+        <div class="result-card">
+          <h3>Total Acquisition Cost</h3>
+          <p id="total-cost">$0</p>
+          <small>Purchase + renovation budget.</small>
+        </div>
+        <div class="result-card">
+          <h3>Basis Used for LTV</h3>
+          <p id="ltv-basis">$0</p>
+          <small id="ltv-driver">—</small>
+        </div>
+        <div class="result-card">
+          <h3>Maximum Loan (85% LTV)</h3>
+          <p id="max-loan">$0</p>
+          <small>85% of the lesser of total cost or as-completed value.</small>
+        </div>
+        <div class="result-card">
+          <h3>Equity Required</h3>
+          <p id="equity-required">$0</p>
+          <small>Cash to close (total cost minus max loan).</small>
+        </div>
+        <div class="result-card">
+          <h3>Principal &amp; Interest</h3>
+          <p id="monthly-payment">$0/mo</p>
+          <small>Estimated monthly payment on the max loan amount.</small>
+        </div>
+      </div>
+
+      <div class="info" id="notes"></div>
+    </section>
+  </main>
+
+  <script>
+    const purchaseInput = document.getElementById('purchase-price');
+    const renoInput = document.getElementById('renovation-budget');
+    const completedInput = document.getElementById('as-completed-value');
+    const rateInput = document.getElementById('interest-rate');
+    const termInput = document.getElementById('loan-term');
+
+    const totalCostEl = document.getElementById('total-cost');
+    const basisEl = document.getElementById('ltv-basis');
+    const driverEl = document.getElementById('ltv-driver');
+    const maxLoanEl = document.getElementById('max-loan');
+    const equityEl = document.getElementById('equity-required');
+    const paymentEl = document.getElementById('monthly-payment');
+    const notesEl = document.getElementById('notes');
+
+    const formatter = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0
+    });
+
+    function formatCurrency(amount, options = {}) {
+      const formatOptions = { ...formatter.resolvedOptions(), ...options };
+      return new Intl.NumberFormat('en-US', formatOptions).format(amount);
+    }
+
+    function calculatePayment(principal, annualRate, years) {
+      const months = Math.max(years * 12, 1);
+      const monthlyRate = (annualRate / 100) / 12;
+      if (monthlyRate === 0) {
+        return principal / months;
+      }
+      const factor = Math.pow(1 + monthlyRate, months);
+      return principal * (monthlyRate * factor) / (factor - 1);
+    }
+
+    function updateCalculations() {
+      const purchase = Math.max(Number(purchaseInput.value) || 0, 0);
+      const reno = Math.max(Number(renoInput.value) || 0, 0);
+      const completed = Math.max(Number(completedInput.value) || 0, 0);
+      const rate = Math.max(Number(rateInput.value) || 0, 0);
+      const term = Math.max(Number(termInput.value) || 0, 0);
+
+      const totalCost = purchase + reno;
+      const basis = Math.min(totalCost, completed);
+      const limitingFactor = basis === totalCost ? 'Total acquisition cost drives the limit.' : 'Appraised as-completed value drives the limit.';
+      const maxLoan = basis * 0.85;
+      const equityRequired = Math.max(totalCost - maxLoan, 0);
+      const monthlyPI = maxLoan > 0 ? calculatePayment(maxLoan, rate, term) : 0;
+
+      totalCostEl.textContent = formatCurrency(totalCost);
+      basisEl.textContent = formatCurrency(basis);
+      driverEl.textContent = limitingFactor;
+      maxLoanEl.textContent = formatCurrency(maxLoan);
+      equityEl.textContent = formatCurrency(equityRequired);
+      paymentEl.textContent = `${formatCurrency(monthlyPI, { maximumFractionDigits: 2 })}/mo`;
+
+      const asCompletedLtv = completed > 0 ? (maxLoan / completed) * 100 : 0;
+      const costLtv = totalCost > 0 ? (maxLoan / totalCost) * 100 : 0;
+
+      const details = [
+        `Max loan equals 85% of the lesser value.`,
+        `Resulting LTV on total cost: ${costLtv.toFixed(1)}%.`,
+        `Resulting LTV on as-completed value: ${asCompletedLtv.toFixed(1)}%.`
+      ];
+
+      if (completed < totalCost) {
+        const gap = totalCost - completed;
+        details.push(`Because the as-completed value is lower than total cost, there is a valuation gap of ${formatCurrency(gap)} that must be covered in cash.`);
+      }
+
+      notesEl.innerHTML = details
+        .map((text) => `<p><span class="highlight">•</span> ${text}</p>`)
+        .join('');
+    }
+
+    [purchaseInput, renoInput, completedInput, rateInput, termInput]
+      .forEach((input) => input.addEventListener('input', updateCalculations));
+
+    updateCalculations();
+  </script>
 </body>
 </html>
